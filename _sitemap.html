@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수릿 — 화면 목록</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{background:var(--g-50)}
+.wrap{max-width:900px;margin:0 auto;padding:56px 24px 90px}
+h1{font-size:34px;font-weight:800;letter-spacing:-1.2px}
+.sub{color:var(--g-500);font-size:17px;margin:12px 0 36px}
+h2{font-size:17px;color:var(--g-700);margin:38px 0 14px;padding-bottom:10px;
+   border-bottom:2px solid var(--g-200)}
+.grid{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:16px;padding:18px 22px;background:#fff;
+  border:1px solid var(--g-200);border-radius:14px}
+.row:hover{border-color:var(--p-500);box-shadow:0 2px 12px rgba(47,107,255,.12)}
+.nm{font-size:17px;font-weight:700;min-width:210px}
+.pt{font-family:ui-monospace,monospace;font-size:14px;color:var(--p-600);
+  background:var(--p-50);padding:5px 10px;border-radius:7px}
+.fn{margin-left:auto;font-family:ui-monospace,monospace;font-size:13px;color:var(--g-400)}
+.flow{background:var(--g-900);color:#D1D5DB;padding:24px 26px;border-radius:16px;
+  font-size:14px;line-height:1.9;white-space:pre;overflow-x:auto;
+  font-family:ui-monospace,monospace}
+</style></head><body>
+<div class="wrap">
+  <h1>수릿 화면 목록</h1>
+  <div class="sub">총 28개 화면 · 데스크탑 기준 · 클릭하면 화면이 열립니다</div>
+  <h2>전체 흐름</h2>
+  <div class="flow">/  ─┬─▶ /request ─▶ /orders/{id}/matching ─▶ /orders/{id} ─▶ 리뷰 작성
+    │                                            └─▶ /chat
+    ├─▶ /mypage ─▶ /orders/{id}
+    └─▶ /support ─▶ /chat (수릿 문의하기)
+
+기사   /partner ─▶ /partner/orders/{id} (예상 견적 제시)
+            ─▶ 고객이 선택 ─▶ /partner/jobs/{id} (매칭 확인 · 수락/취소)
+            ─▶ /partner/chat (방문 일정 확정 → 접수 정보에 저장)
+            ─▶ /partner/jobs/{id}/booking (예약 확정 · 취소 · 채팅)
+            ─▶ 방문 · 수리 ─▶ 현장 결제
+            ─▶ /partner/jobs/{id}/complete (결제 금액으로 영수증 · 견적서 발행)
+
+관리자 /admin ─┬─▶ /admin/members  ├─▶ /admin/blacklist
+              ├─▶ /admin/reviews  └─▶ /admin/inquiries</div>
+  <h2>고객 화면</h2><div class="grid"><a class="row" href="index.html"><span class="nm">메인페이지</span><span class="pt">/</span><span class="fn">index.html</span></a><a class="row" href="request.html"><span class="nm">수리 접수</span><span class="pt">/request</span><span class="fn">request.html</span></a><a class="row" href="matching.html"><span class="nm">기사 매칭 · 선택</span><span class="pt">/orders/{id}/matching</span><span class="fn">matching.html</span></a><a class="row" href="order-detail.html"><span class="nm">접수 상세 · 리뷰 작성</span><span class="pt">/orders/{id}</span><span class="fn">order-detail.html</span></a><a class="row" href="chat.html"><span class="nm">채팅 (고객)</span><span class="pt">/chat</span><span class="fn">chat.html</span></a><a class="row" href="support.html"><span class="nm">고객센터</span><span class="pt">/support</span><span class="fn">support.html</span></a></div><h2>마이페이지</h2><div class="grid"><a class="row" href="mypage.html"><span class="nm">나의 접수</span><span class="pt">/mypage</span><span class="fn">mypage.html</span></a><a class="row" href="mypage-address.html"><span class="nm">주소 관리</span><span class="pt">/mypage/address</span><span class="fn">mypage-address.html</span></a><a class="row" href="mypage-profile.html"><span class="nm">내 정보 수정</span><span class="pt">/mypage/profile</span><span class="fn">mypage-profile.html</span></a><a class="row" href="mypage-reviews.html"><span class="nm">내가 쓴 리뷰</span><span class="pt">/mypage/reviews</span><span class="fn">mypage-reviews.html</span></a></div><h2>계정</h2><div class="grid"><a class="row" href="login.html"><span class="nm">로그인</span><span class="pt">/login</span><span class="fn">login.html</span></a><a class="row" href="signup.html"><span class="nm">회원가입</span><span class="pt">/signup</span><span class="fn">signup.html</span></a></div><h2>수리 기사</h2><div class="grid"><a class="row" href="partner.html"><span class="nm">접수 찾기</span><span class="pt">/partner</span><span class="fn">partner.html</span></a><a class="row" href="partner-detail.html"><span class="nm">새 접수 상세 · 예상 견적 제시</span><span class="pt">/partner/orders/{id}</span><span class="fn">partner-detail.html</span></a><a class="row" href="partner-jobs.html"><span class="nm">내 작업</span><span class="pt">/partner/jobs</span><span class="fn">partner-jobs.html</span></a><a class="row" href="partner-job.html"><span class="nm">내 작업 상세 · 매칭 확인</span><span class="pt">/partner/jobs/{id}</span><span class="fn">partner-job.html</span></a><a class="row" href="partner-booking.html"><span class="nm">예약 확정 · 취소</span><span class="pt">/partner/jobs/{id}/booking</span><span class="fn">partner-booking.html</span></a><a class="row" href="partner-complete.html"><span class="nm">현장 결제 · 수리 완료 처리</span><span class="pt">/partner/jobs/{id}/complete</span><span class="fn">partner-complete.html</span></a><a class="row" href="partner-chat.html"><span class="nm">채팅 (기사)</span><span class="pt">/partner/chat</span><span class="fn">partner-chat.html</span></a><a class="row" href="partner-blocked.html"><span class="nm">차단 고객</span><span class="pt">/partner/blocked</span><span class="fn">partner-blocked.html</span></a><a class="row" href="partner-mypage.html"><span class="nm">기사 마이페이지 · 수리 정보</span><span class="pt">/partner/mypage</span><span class="fn">partner-mypage.html</span></a><a class="row" href="partner-mypage-address.html"><span class="nm">기사 주소 관리</span><span class="pt">/partner/mypage/address</span><span class="fn">partner-mypage-address.html</span></a><a class="row" href="partner-mypage-profile.html"><span class="nm">기사 정보 수정</span><span class="pt">/partner/mypage/profile</span><span class="fn">partner-mypage-profile.html</span></a></div><h2>관리자</h2><div class="grid"><a class="row" href="admin.html"><span class="nm">접수 현황</span><span class="pt">/admin</span><span class="fn">admin.html</span></a><a class="row" href="admin-members.html"><span class="nm">회원 · 기사 관리</span><span class="pt">/admin/members</span><span class="fn">admin-members.html</span></a><a class="row" href="admin-blacklist.html"><span class="nm">블랙리스트</span><span class="pt">/admin/blacklist</span><span class="fn">admin-blacklist.html</span></a><a class="row" href="admin-reviews.html"><span class="nm">리뷰 관리</span><span class="pt">/admin/reviews</span><span class="fn">admin-reviews.html</span></a><a class="row" href="admin-inquiry.html"><span class="nm">문의 응대</span><span class="pt">/admin/inquiries</span><span class="fn">admin-inquiry.html</span></a></div>
+</div></body></html>
