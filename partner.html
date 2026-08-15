@@ -28,6 +28,14 @@
 <div class="container">
   <div class="page-head"><h1>내 주변 새 접수</h1><p>상세 보기를 눌러 내용을 확인하고 신청하세요.</p></div>
 
+  <!-- ▼ 승인 대기 · 반려 기사에게만 노출 : th:if="${fixer.approval != 'APPROVED'}" -->
+  <div class="note note--warn" style="margin-bottom:28px">
+    <svg class=""><use href="#i-lock"/></svg>
+    <span><b>아직 자격 심사가 끝나지 않았습니다.</b> 접수는 둘러볼 수 있지만,
+    승인 전에는 예상 견적을 보낼 수 없습니다.
+    <a href="partner-verify.html" style="color:inherit;font-weight:800;text-decoration:underline">기사 인증 화면으로 이동</a></span>
+  </div>
+
   <div class="card card--sm" style="display:flex;align-items:center;gap:20px;margin-bottom:32px">
     <span class="tile tile--sm t-blue"><svg><use href="#i-pin"/></svg></span>
     <div>

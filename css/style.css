@@ -213,7 +213,13 @@ table{border-collapse:collapse;width:100%}
 .card__head{display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--g-100)}
 .card__title{font-size:21px;font-weight:700}
-.card + .card{margin-top:20px}
+/* 블록(카드 · 요약 · 안내문 · 리스트) 이 세로로 이어질 때 간격 통일 */
+.card + .card,
+.card + .summary,  .summary + .card,  .summary + .summary,
+.card + .note,     .note + .card,
+.summary + .note,  .note + .summary,
+.card + .list-card, .list-card + .card,
+.summary + .list-card, .list-card + .summary{margin-top:20px}
 
 .badge{display:inline-flex;align-items:center;height:30px;padding:0 12px;
   border-radius:8px;font-size:13.5px;font-weight:700;white-space:nowrap}
@@ -382,6 +388,7 @@ table{border-collapse:collapse;width:100%}
 .tbl .num{font-variant-numeric:tabular-nums;color:var(--g-600);font-size:15px}
 .tbl .ttl{font-weight:700}
 .tbl .right{text-align:right}
+.tbl td .btn-row{justify-content:flex-end}   /* 표 안 버튼 묶음 : 우측 정렬 + 줄바꿈돼도 간격 유지 */
 .tbl .center{text-align:center}
 
 /* 목록형 카드 (테이블 대신) */
